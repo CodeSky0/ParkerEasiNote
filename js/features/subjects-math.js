@@ -155,14 +155,14 @@
               var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
               var len = Math.hypot(a.x - b.x, a.y - b.y) / 20;
               var ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
-              c.fillStyle = '#2C6BE0'; c.font = (11 / view.s) + 'px "PingFang SC",sans-serif'; c.textAlign = 'center';
+              c.fillStyle = '#3D6896'; c.font = (11 / view.s) + 'px "PingFang SC",sans-serif'; c.textAlign = 'center';
               c.fillText(len.toFixed(2) + ' 格 / ' + ang.toFixed(0) + '°', mx, my - 10 / view.s);
             }
           });
           // 点
           pts.forEach(function(p, i){
             c.beginPath(); c.arc(p.x, p.y, 6 / view.s, 0, Math.PI * 2);
-            c.fillStyle = (i === pending) ? '#FF9500' : '#16241D';
+            c.fillStyle = (i === pending) ? '#A87A3D' : '#16241D';
             c.fill();
             c.strokeStyle = '#fff'; c.lineWidth = 2 / view.s; c.stroke();
             c.fillStyle = '#16241D'; c.font = '600 ' + (13 / view.s) + 'px "PingFang SC",sans-serif'; c.textAlign = 'left';

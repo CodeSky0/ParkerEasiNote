@@ -797,7 +797,22 @@ html[data-board="paper"] .menu-item:hover{background:rgba(35,34,30,.05)}
   color:var(--n-9);
   box-shadow:-20px 0 60px rgba(14,12,9,.14);
 }
+.drawer-overlay{
+  background:rgba(18,16,12,.42);
+  -webkit-backdrop-filter:blur(5px);
+  backdrop-filter:blur(5px);
+}
 .drawer-head{border-bottom:1px solid var(--n-3);font-family:var(--font-serif);font-weight:500;font-size:16px;letter-spacing:.04em}
+.drawer-head>span{display:flex;flex-direction:column;gap:3px}
+.drawer-head>span::before{
+  content:"CATALOG";
+  font-family:var(--font-mono);
+  font-size:8px;
+  font-weight:400;
+  letter-spacing:.28em;
+  color:var(--n-5);
+  line-height:1;
+}
 .drawer-close{color:var(--n-7)}
 .drawer-close:hover{background:var(--n-2)}
 .thumb{
@@ -1003,7 +1018,12 @@ html[data-board="paper"] .menu-item:hover{background:rgba(35,34,30,.05)}
 .pk-tabs button.on{background:#fff;color:var(--n-9);box-shadow:inset 0 0 0 1px var(--n-3)}
 .pk-face-count b,.pk-cam-result{color:var(--ume)}
 .subject-ic{background:var(--ume-wash);color:var(--ume)}
-.subject-body{background:var(--n-1)}
+.subject-body{
+  background-color:var(--n-1);
+  background-image:radial-gradient(circle, rgba(35,34,30,.055) .8px, transparent .8px);
+  background-size:22px 22px;
+  background-position:0 0;
+}
 .subject-side,.subject-foot{background:var(--sheet);border-color:var(--n-3)}
 .s-btn{border:1px solid var(--n-3);background:var(--sheet-soft);color:var(--n-7);font-weight:500;border-radius:8px}
 .s-btn:hover{border-color:var(--ume-line);color:var(--ume);background:var(--ume-wash)}
@@ -1191,8 +1211,9 @@ button:focus:not(:focus-visible){outline:none}
   --glass-shadow:0 20px 56px rgba(0,0,0,.34);
 }
 .mt-scene{color:#F1EBDD}
-.mt-title{font-family:var(--font-serif);font-weight:500;letter-spacing:.06em;font-size:24px}
-.mt-title small{font-family:var(--font-mono);font-weight:400;letter-spacing:.28em;color:rgba(241,235,221,.44)}
+.mt-title{font-family:var(--font-serif);font-weight:500;letter-spacing:.08em;font-size:26px;position:relative}
+.mt-title::after{content:"";display:block;width:28px;height:1px;background:var(--ume);opacity:.7;margin-top:10px}
+.mt-title small{font-family:var(--font-mono);font-weight:400;letter-spacing:.26em;color:rgba(241,235,221,.44);font-size:9.5px;margin-top:6px}
 .mt-close{
   border:1px solid rgba(244,238,226,.18);
   background:rgba(244,238,226,.07);
@@ -1202,29 +1223,41 @@ button:focus:not(:focus-visible){outline:none}
 }
 .mt-close:hover{background:rgba(244,238,226,.14)}
 .mt-cols{
-  background:var(--glass-bg);
-  border:1px solid var(--glass-line);
+  background:var(--sheet);
+  border:1px solid rgba(35,34,30,.10);
   border-radius:16px;
-  box-shadow:inset 0 1px 0 var(--glass-hi), 0 22px 60px rgba(0,0,0,.34);
-  -webkit-backdrop-filter:blur(26px) saturate(1.1);
-  backdrop-filter:blur(26px) saturate(1.1);
+  box-shadow:0 34px 90px rgba(0,0,0,.40), inset 0 1px 0 rgba(255,255,255,.85);
+  padding:10px 8px;
 }
+.mt-col + .mt-col{border-left:1px solid var(--n-3);padding-left:7px}
 .mt-col-head{
   font-family:var(--font-mono);
   font-weight:400;
+  font-size:12px;
   letter-spacing:.18em;
-  color:rgba(241,235,221,.48);
+  color:var(--n-6);
+  height:26px;
+  padding:0 10px;
 }
 .mt-item{
-  background:rgba(244,238,226,.045);
-  border-radius:9px;
-  color:#F1EBDD;
+  background:transparent;
+  border-radius:0;
+  color:var(--n-9);
   font-weight:400;
-  transition:background .18s,transform .16s;
+  padding:0 10px;
+  margin:0;
+  box-shadow:inset 0 1px 0 rgba(35,34,30,.06);
+  transition:background .18s,box-shadow .18s,transform .16s;
 }
-.mt-item span{font-weight:400;letter-spacing:.02em}
-.mt-item:hover{background:rgba(244,238,226,.11)}
-.mt-item:active{transform:scale(.98)}
+.mt-item:first-child{box-shadow:none}
+.mt-item span{font-weight:400;letter-spacing:.02em;font-size:13.5px}
+.mt-ic{opacity:.95;transition:opacity .18s,transform .18s}
+.mt-item:hover{
+  background:var(--ume-wash);
+  box-shadow:inset 2px 0 0 var(--ume), inset 0 1px 0 rgba(35,34,30,.06);
+}
+.mt-item:hover .mt-ic{opacity:1;transform:translateX(1px)}
+.mt-item:active{transform:scale(.995)}
 
 /* 备课编辑态 */
 .prep-sel{border-color:var(--ume)}
@@ -1249,6 +1282,30 @@ button:focus:not(:focus-visible){outline:none}
 .bib-dot{width:17px;height:17px}
 .bib-dot.on{border-color:var(--ume);box-shadow:0 0 0 2px var(--ume-wash)}
 .mt-opt:focus-visible{outline:1px solid var(--ume);outline-offset:1px}
+
+.integrity-title{font-family:var(--font-serif);font-weight:500;color:var(--n-9)}
+.integrity-sub{color:var(--n-6)}
+.integrity-hint{color:var(--danger)}
+.integrity-ic{background:var(--ume-wash);border:1px solid var(--ume-line);color:var(--ume)}
+
+/* 钢琴：象牙键 + 乌木键，录制用蘇芳红 */
+.pn-btn{border-color:var(--n-3);background:var(--sheet);font-weight:500;border-radius:8px}
+.pn-btn:hover{border-color:var(--ume-line);color:var(--ume);background:var(--ume-wash)}
+.pn-btn.primary{background:var(--ume);border-color:var(--ume);color:#fff}
+.pn-btn.primary.on{background:var(--danger);border-color:var(--danger)}
+.pn-btn.ghost:hover{color:var(--danger);border-color:#E8CDD1;background:#FBF1F2}
+.pn-status{font-family:var(--font-mono);font-size:10.5px;color:var(--n-5);letter-spacing:.06em}
+.pn-status.rec,.pn-status.play{color:var(--danger)}
+.pn-status.rec::before{background:var(--danger)}
+.pn-keys{background:#14130F;border-radius:10px;box-shadow:inset 0 2px 10px rgba(0,0,0,.5)}
+.pn-key.white{background:linear-gradient(#FFFDF8,#EFECE3);border-right-color:#CFC9BC;box-shadow:inset 0 -6px 10px rgba(60,52,40,.06)}
+.pn-key.white:hover{background:linear-gradient(#FFFDF8,#F7F5EE)}
+.pn-key.white.down{background:linear-gradient(#F6DFE2,#E8C1C6);box-shadow:inset 0 3px 8px rgba(110,50,60,.18)}
+.pn-key.white em{color:#8A867C;font-family:var(--font-mono);font-weight:500}
+.pn-key.black{background:linear-gradient(#2A2721,#0F0E0B)}
+.pn-key.black:hover{background:linear-gradient(#3A362E,#15130F)}
+.pn-key.black.down{background:linear-gradient(#574B42,#221D18)}
+.pn-tip b,.pn-range-tip b{color:var(--ume)}
 
 /* ------------------------------------------------------------
    10. 响应式：保持构图，不堆满
@@ -1277,4 +1334,11 @@ button:focus:not(:focus-visible){outline:none}
   #clock{font-size:16px}
   .mt-opt i{display:none}
   .mt-opt{grid-template-columns:13px 1fr;padding:7px 6px}
+}
+@media (max-height:560px){
+  .mt-title{font-size:20px}
+  .mt-title::after,.mt-title small{display:none}
+  .mt-cols{padding:6px}
+  .mt-item span{font-size:12px}
+  .mt-col-head{height:22px;font-size:10.5px}
 }

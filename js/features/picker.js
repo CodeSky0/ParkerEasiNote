@@ -140,7 +140,7 @@
     if(!tip) return;
     tip.textContent = msg || '';
     tip.style.display = msg ? 'flex' : 'none';
-    tip.style.color = warn ? '#FFB340' : '';
+    tip.style.color = warn ? '#D6B078' : '';
   }
 
   /* 探测 WebGL 是否真的可用（部分环境有 WebGL 上下文却无法计算） */
@@ -541,7 +541,7 @@
   function flash(msg){
     var tag = layer.querySelector('.picker-tag');
     tag.textContent = msg;
-    tag.style.color = '#FFB340';
+    tag.style.color = '#D6B078';
     setTimeout(function(){ tag.style.color = ''; }, 1800);
   }
 
