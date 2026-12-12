@@ -5,8 +5,8 @@
   var S = window.EN10Subjects;
   var esc = S._esc;
 
-  var COLORS = ['#2DC360', '#2C6BE0', '#FF9500', '#AF52DE', '#D9362B', '#0AA5A5'];
-  var FILLS = ['#FFFFFF', '#F0F7F3', '#E8F1FF', '#FFF3E0', '#F5EBFF', '#FFECEA', '#E6F7F7', '#2DC360', '#16241D'];
+  var COLORS = ['#C56473', '#3D6896', '#A87A3D', '#5E9F7E', '#A64953', '#6F6A60'];
+  var FILLS = ['#FFFFFF', '#F7F5EE', '#EDEFF3', '#F5EFE6', '#F3EDEF', '#FBF1F2', '#EAF2EE', '#C56473', '#23221E'];
   var FONTS = [
     { n:'默认', v:"'PingFang SC','Microsoft YaHei',sans-serif" },
     { n:'黑体', v:"'Microsoft YaHei','PingFang SC','Heiti SC',sans-serif" },
@@ -45,7 +45,7 @@
     function byId(id){ return nodes.filter(function(n){ return n.id === id; })[0]; }
 
     // 初始示例
-    var root = add('中心主题', null, 0, 0, '#2DC360');
+    var root = add('中心主题', null, 0, 0, '#C56473');
     var b1 = add('分支一', root.id, -240, -110, '#2C6BE0');
     var b2 = add('分支二', root.id, -240, 10, '#FF9500');
     var b3 = add('分支三', root.id, -240, 130, '#AF52DE');
